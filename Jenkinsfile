@@ -66,6 +66,15 @@ pipeline {
               stage("Checkout") {
                 steps {
                   checkout scm
+                  // The repo stores textures/audio/models in Git LFS; a plain checkout
+                  // leaves pointer files, which breaks the Unity import.
+                  // Needs git-lfs installed on the agent image.
+                  sh '''#!/bin/bash
+                    set -e
+                    git lfs install --local
+                    git lfs pull
+                    git submodule update --init --recursive
+                  '''
                 }
               }
               stage("Build") {
