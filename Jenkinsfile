@@ -71,7 +71,6 @@ pipeline {
                   // Needs git-lfs installed on the agent image.
                   sh '''#!/bin/bash
                     set -e
-                    git lfs install --local
                     git lfs pull
                     git submodule update --init --recursive
                   '''
